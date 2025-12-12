@@ -1,0 +1,32 @@
+# --- TYPES ---
+type User {
+    id: ID!
+    email: String!
+    phoneNumber: String!
+}
+
+type AuthPayload {
+    token: String!
+    userId: ID!
+}
+
+# --- QUERIES ---
+type Query {
+    # Example: fetch basic user info after login
+    me: User
+}
+
+# --- MUTATIONS ---
+input SignupInput {
+    email: String!
+    password: String!
+    phoneNumber: String!
+}
+
+type Mutation {
+    # Mutation to register a user via the Spring Boot backend
+    signup(email: String!, password: String!, phoneNumber: String!): AuthPayload!
+
+    # Mutation to log in
+    login(email: String!, password: String!): AuthPayload!
+}
